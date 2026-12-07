@@ -11,6 +11,7 @@ import AllItems from "./pages/AllItems";
 import MyItems from "./pages/MyItems";
 import DashboardLayout from "./layouts/DashboardLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./components/AdminRoute";
 import { Toaster } from "react-hot-toast";
 
 function App() {
@@ -27,7 +28,11 @@ function App() {
         <Route path="/signup" element={<Signup />} />
 
 <Route path="/admin/login" element={<AdminLogin />} />
-<Route path="/admin/dashboard" element={<AdminDashboard />} />
+<Route path="/admin/dashboard" element={
+  <AdminRoute>
+    <AdminDashboard />
+  </AdminRoute>
+} />
 
         {/* Protected Routes */}
         <Route path="/dashboard" element={
